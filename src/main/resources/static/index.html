@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payments support assistant · Spring AI demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Payments support assistant</h1>
+    <p class="sub">Spring AI demo for a fictional shop. <span id="model-info">Loading model info…</span></p>
+  </div>
+  <div class="top-actions">
+    <a href="/swagger-ui.html" target="_blank" rel="noopener">API docs</a>
+    <button id="reset" type="button" class="ghost">Reset demo data</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel chat" aria-labelledby="chat-title">
+    <div class="panel-head">
+      <h2 id="chat-title">Customer chat</h2>
+      <label class="picker">Signed in as
+        <select id="customer"></select>
+      </label>
+      <button id="new-chat" type="button" class="ghost small">New conversation</button>
+    </div>
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div class="suggestions" id="suggestions" aria-label="Example messages"></div>
+    <form id="chat-form" class="composer">
+      <label for="message" class="visually-hidden">Message</label>
+      <textarea id="message" rows="2" maxlength="2000"
+                placeholder="Ask about a payment, a refund, or how payments work…" required></textarea>
+      <button type="submit" id="send">Send</button>
+    </form>
+  </section>
+
+  <section class="panel staff" aria-labelledby="staff-title">
+    <div class="panel-head">
+      <h2 id="staff-title">Staff view</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="payments">Payments</button>
+        <button role="tab" aria-selected="false" data-tab="refunds">Refund requests <span id="pending-count" class="count"></span></button>
+        <button role="tab" aria-selected="false" data-tab="triage">Email triage</button>
+      </div>
+    </div>
+
+    <div class="tab" id="tab-payments" role="tabpanel">
+      <p class="hint">The signed-in customer's payments, straight from the database. The assistant can only see these.</p>
+      <div class="table-wrap"><table id="payments"></table></div>
+    </div>
+
+    <div class="tab" id="tab-refunds" role="tabpanel" hidden>
+      <p class="hint">Refund requests the assistant filed. Nothing is refunded until a person approves it.</p>
+      <div id="refunds"></div>
+    </div>
+
+    <div class="tab" id="tab-triage" role="tabpanel" hidden>
+      <p class="hint">Paste a support email. The model reads it into a fixed structure, then the server checks the result.</p>
+      <div class="samples" id="samples" aria-label="Sample emails"></div>
+      <form id="triage-form" class="triage-form">
+        <label>Subject <input id="t-subject" maxlength="200"></label>
+        <label>Email <textarea id="t-body" rows="5" required></textarea></label>
+        <button type="submit" id="t-send">Sort this email</button>
+      </form>
+      <div id="triage-result"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  Demo only: the shop, customers and payments are made up. Built with Spring Boot 4, Spring AI 2.1 and a local model.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
